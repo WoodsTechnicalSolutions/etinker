@@ -121,6 +121,9 @@ define bootloader-depends
 	@if [ -f $(ET_BOOTLOADER_DEFCONFIG) ]; then \
 		rsync -v $(ET_BOOTLOADER_DEFCONFIG) $(ET_BOOTLOADER_SOFTWARE_DIR)/configs/ $(ET_NULL); \
 	fi
+	@if [ -d "$(ET_BOARD_DIR)/overlay/u-boot" ]; then \
+		rsync -av $(ET_BOARD_DIR)/overlay/u-boot/*  $(ET_BOOTLOADER_SOFTWARE_DIR)/; \
+	fi
 	$(call bootloader-depends-$(ET_BOARD))
 endef
 

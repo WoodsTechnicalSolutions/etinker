@@ -1,4 +1,5 @@
 # etinker
+
 Embedded Tinkerer Sandbox
 
 This is a basic embedded software sandbox that can be used to experiment
@@ -17,12 +18,13 @@ about tinkering.
 - aml-s905x-cc [Amlogic Arm Cortex-A53]
 - ek-tm4c123gxl [TI TivaC Arm Cortex-M4]
 - ek-tm4c1294xl [TI TivaC Arm Cortex-M4]
+- imx93-phyboard-nash [PHYTEC phyBOARD-Nash Cortex-A55]
+- k3-am62x-sk [TI SK-AM62B-P1 Arm Cortex-R5 / Cortex-A53]
+- k3-j721e-sk [TI TDA4VM Arm Cortex-R5 / Cortex-A72]
 - ls1043ardb [NXP Layerscape Arm Cortex-A53]
 - nrf52840-dongle [Nordic Arm Cortex-M4] - (nrfx only)
 - pynq-z2 [Xilinx Zynq-7020 Arm Cortex-A9]
 - sama5d3-xpld [Arm Cortex-A5]arm-cortex
-- k3-j721e-sk [TI TDA4VM Arm Cortex-R5 / Cortex-A72]
-- k3-am62x-sk [TI SK-AM62B-P1 Arm Cortex-R5 / Cortex-A53]
 - visionfive2 [StarFive VisionFive 2 RISC-V 64-bit]
 
 ### Special Boards
@@ -34,13 +36,14 @@ definitions used by higher level real boards. This tracks the Linux
 kernel view of what is common to a given platform. Configuration
 files for Linux, U-Boot, and Buildroot reside in the virtual boards.
 
+- imx9 [imx93-phyboard-nash]
+- k3 [k3-j721e-sk, k3-am62x-sk]
 - layerscape [ls1043ardb]
 - meson [aml-s905x-cc]
 - omap2plus [am335x-pocketbeagle]
 - sama5 [sama5d3-xpld]
-- zynq [pynq-z2]
-- k3 [k3-j721e-sk, k3-am62x-sk]
 - starfive [visionfive2]
+- zynq [pynq-z2]
 
 #### Toolchain Boards
 
@@ -50,13 +53,14 @@ with the toolchain boards. This concept is useful for testing new
 and/or variant toolchains.
 
 - aarch64-cortexa53-linux-gnu [k3, layerscape, meson]
+- aarch64-cortexa55-linux-gnu [imx9]
 - aarch64-cortexa72-linux-gnu [k3]
-- arm-none-eabi
-- arm-none-eabihf [ek-tm4c123gxl, ek-tm4c1294xl, nrf52840-dongle, k3]
-- arm-cortexr5-eabihf [k3]
 - arm-cortexa5-linux-gnueabihf [sama5]
 - arm-cortexa8-linux-gnueabihf [omap2plus]
 - arm-cortexa9-linux-gnueabihf [zynq]
+- arm-cortexr5-eabihf [k3]
+- arm-none-eabihf [ek-tm4c123gxl, ek-tm4c1294xl, nrf52840-dongle, k3]
+- arm-none-eabi
 - riscv64-unknown-linux-gnu [starfive]
 
 ## Quick Start Guide
@@ -67,7 +71,7 @@ and/or variant toolchains.
 $ git clone https://github.com/WoodsTechnicalSolutions/etinker
 ```
 
-2. Install build dependencies (Assumes Ubuntu 22.04 LTS or newer)
+2. Install build dependencies (Assumes Ubuntu 22.04+ LTS or Arch Linux)
 
 ```
 $ cd etinker

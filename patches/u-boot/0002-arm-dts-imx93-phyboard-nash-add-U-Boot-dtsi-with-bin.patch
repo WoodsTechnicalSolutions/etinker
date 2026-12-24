@@ -1,0 +1,52 @@
+From db8feadbea9f6addb46c7cf9ed9fddfcafb2021a Mon Sep 17 00:00:00 2001
+From: Derald Woods <woods.technical@gmail.com>
+Date: Sun, 29 Nov 2026 17:15:24 -0500
+Subject: [PATCH] arm: dts: imx93-phyboard-nash: add U-Boot dtsi with binman
+ node
+
+Building the phyCORE-i.MX93 with
+CONFIG_DEFAULT_DEVICE_TREE="freescale/imx93-phyboard-nash" fails with:
+
+  binman: Device tree './u-boot.dtb' does not have a 'binman' node
+
+Only imx93-phyboard-segin has a -u-boot.dtsi, so for Nash nothing pulls
+in imx93-u-boot.dtsi (which holds the binman description of flash.bin)
+nor the shared phyCORE boot-phase markers needed by SPL.
+
+Add imx93-phyboard-nash-u-boot.dtsi that includes imx93-u-boot.dtsi and
+the common phyCORE-i.MX91/93 U-Boot dtsi. All labels referenced by the
+common file exist in the Nash device tree, since both carrier boards
+use the same phyCORE-i.MX93 SoM. Unlike the Segin variant, the upstream
+board model string is kept.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Derald Woods <woods.technical@gmail.com>
+---
+ arch/arm/dts/imx93-phyboard-nash-u-boot.dtsi | 15 +++++++++++++++
+ 1 files changed, 15 insertions(+)
+ create mode 100644 arch/arm/dts/imx93-phyboard-nash-u-boot.dtsi
+
+diff --git a/arch/arm/dts/imx93-phyboard-nash-u-boot.dtsi b/arch/arm/dts/imx93-phyboard-nash-u-boot.dtsi
+new file mode 100644
+index 00000000..ccab5fab
+--- /dev/null
++++ b/arch/arm/dts/imx93-phyboard-nash-u-boot.dtsi
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * U-Boot additions for the PHYTEC phyBOARD-Nash-i.MX93.
++ *
++ * The phyBOARD-Nash carries the same phyCORE-i.MX93 SoM as the
++ * phyBOARD-Segin, so the SoM-level boot-phase markers, bootstd and
++ * OP-TEE nodes are shared. imx93-u-boot.dtsi provides the binman
++ * image description (flash.bin) required by the i.MX93 build.
++ *
++ * Product homepage:
++ * https://www.phytec.eu/en/produkte/development-kits/phyboard-nash/
++ */
++
++#include "imx93-u-boot.dtsi"
++#include "imx91-93-phyboard-segin-common-u-boot.dtsi"
+-- 
+2.43.0
+

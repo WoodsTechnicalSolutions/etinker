@@ -95,7 +95,7 @@ mmc)
 		fi
 		sudo rsync ${rsync_opts_x} ${target_dir}/boot ${media}/rootfs/
 		if [ "${target}" = "kernel" ]; then
-			sudo rsync ${rsync_opts_x} ${target_dir}/usr/lib/modules ${media}/rootfs/usr/lib/
+			sudo rsync ${rsync_opts_x} ${target_dir}/usr ${media}/rootfs/
 			case "${ET_BOARD}" in
 			am335x-*)
 				sudo mkdir -p ${media}/rootfs/usr/lib/firmware
@@ -110,13 +110,13 @@ mmc)
 		sudo rsync ${rsync_opts} ${target_dir}/boot/* ${media}/BOOT/
 
 		if [ "${target}" = "bootloader" ]; then
-			printf "[%s][%s] if required, write raw %s data.\n" ${ET_BOARD} ${target} ${destination}
-
+			printf "\n[%s][%s] if required, write raw %s data.\n" ${ET_BOARD} ${target} ${destination}
 			bootdev="/dev/$(lsblk -as $(readlink -e /dev/disk/by-label/BOOT)|tail -1|cut -d '─' -f 2|cut -d ' ' -f 1)"
 			if ! [ -b "${bootdev}" ]; then
 				printf "Invalid block device [ %s ]\n" "${bootdev}"
 				exit 1
 			fi
+			printf "[%s][%s] using bootdev [ %s ]\n" ${ET_BOARD} ${target} ${bootdev}
 			case "${ET_BOARD_TYPE}" in
 			meson)
 				printf "\n*** write ${ET_BOOTLOADER_DIR}/boot/gxl-boot.bin to ${bootdev} ***\n\n"
@@ -163,6 +163,14 @@ mmc)
 				if [ -f ${ET_BOOTLOADER_DIR}/boot/u-boot.itb ] && [ -L ${ubootdev} ]; then
 					printf "\n*** write U-Boot ${ET_BOOTLOADER_VERSION} FIT image to ${ubootdev} ***\n\n"
 					sudo dd if=${ET_BOOTLOADER_DIR}/boot/u-boot.itb of=${ubootdev} conv=fsync,notrunc
+					sync
+				fi
+				echo
+				;;
+			imx9)
+				if [ -f ${ET_BOOTLOADER_DIR}/boot/flash.bin ] && [ -b ${bootdev} ]; then
+					printf "\n*** write U-Boot image to ${bootdev} @ 32768 offset ***\n\n"
+					sudo dd if=${ET_BOOTLOADER_DIR}/boot/flash.bin of=${bootdev} bs=1024 seek=32 conv=fsync,notrunc
 					sync
 				fi
 				echo

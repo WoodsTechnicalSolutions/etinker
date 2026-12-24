@@ -132,11 +132,11 @@ define kernel-depends
 	@if [ -f $(ET_KERNEL_DEFCONFIG) ]; then \
 		cp -v $(ET_KERNEL_DEFCONFIG) $(ET_KERNEL_SOFTWARE_DIR)/arch/$(ET_KERNEL_ARCH)/configs/ $(ET_NULL); \
 	fi
-	@if [ -n "$(ET_KERNEL_DEFCONFIG_N)" ]; then \
+	@if [ -n "$(ET_KERNEL_DEFCONFIG_N)" ] && [ -f "$(ET_DIR)/boards/$(ET_BOARD_TYPE)/config/linux/$(ET_KERNEL_DEFCONFIG_N)" ]; then \
 		cp -v $(ET_DIR)/boards/$(ET_BOARD_TYPE)/config/linux/$(ET_KERNEL_DEFCONFIG_N) \
 			$(ET_KERNEL_SOFTWARE_DIR)/arch/$(ET_KERNEL_ARCH)/configs/; \
 	fi
-	@if [ -n "$(ET_KERNEL_DEFCONFIG_Y)" ]; then \
+	@if [ -n "$(ET_KERNEL_DEFCONFIG_Y)" ] && [ -f "$(ET_DIR)/boards/$(ET_BOARD_TYPE)/config/linux/$(ET_KERNEL_DEFCONFIG_Y)" ]; then \
 		cp -v $(ET_DIR)/boards/$(ET_BOARD_TYPE)/config/linux/$(ET_KERNEL_DEFCONFIG_Y) \
 			$(ET_KERNEL_SOFTWARE_DIR)/arch/$(ET_KERNEL_ARCH)/configs/; \
 	fi

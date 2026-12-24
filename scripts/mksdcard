@@ -23,7 +23,10 @@ case "${board}" in
 	printf "***** StarFive5 RISCV 64-bit *****\n"
 	;;
 *ls1043ardb*)
-	printf "***** LXP Layerscape ARM Cortex-A53 *****\n"
+	printf "***** NXP Layerscape ARM Cortex-A53 *****\n"
+	;;
+*imx9*)
+	printf "***** NXP i.MX9x ARM Cortex-A55 *****\n"
 	;;
 *aml-s905x-cc*)
 	printf "***** Amlogic ARM Cortex-A53 *****\n"
