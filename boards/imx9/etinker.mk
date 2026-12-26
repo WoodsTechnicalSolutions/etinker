@@ -42,7 +42,8 @@ ET_BOARD_BOOTLOADER_IMAGE := flash.bin
 ET_BOARD_TOOLCHAIN_TYPE := aarch64-cortexa55-linux-gnu
 include $(ET_DIR)/boards/$(ET_BOARD_TOOLCHAIN_TYPE)/etinker.mk
 
-ifeq ($(ET_KERNEL_VARIANT),-phytec-imx)
-ET_KERNEL_DEFCONFIG_N := upstream-drivers.config
-ET_KERNEL_DEFCONFIG_Y := imx.config
-endif
+# Disable these to enable human exploration
+#ifeq ($(ET_KERNEL_VARIANT),-phytec-imx)
+#ET_KERNEL_DEFCONFIG_N := upstream-drivers.config
+#ET_KERNEL_DEFCONFIG_Y := imx.config
+#endif

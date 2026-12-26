@@ -1,0 +1,32 @@
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Signed-off-by: Derald Woods <woods.technical@gmail.com>
+
+diff --git a/arch/arm64/boot/dts/freescale/imx93-phycore-som.dtsi b/arch/arm64/boot/dts/freescale/imx93-phycore-som.dtsi
+index 3f069905c..192e9a0c3 100644
+--- a/arch/arm64/boot/dts/freescale/imx93-phycore-som.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx93-phycore-som.dtsi
+@@ -32,6 +32,12 @@ linux,cma {
+ 			size = <0 0x10000000>;
+ 			linux,cma-default;
+ 		};
++
++		ele_reserved: ele-reserved@a4120000 {
++			compatible = "shared-dma-pool";
++			reg = <0 0xa4120000 0 0x100000>;
++			no-map;
++		};
+ 	};
+ 
+ 	leds {
+@@ -61,6 +67,11 @@ &adc1 {
+ 	vref-supply = <&reg_vdda_1v8>;
+ };
+ 
++/* EdgeLock Enclave */
++&ele_fw2 {
++	memory-region = <&ele_reserved>;
++};
++
+ /* Ethernet */
+ &fec {
+ 	pinctrl-names = "default";
