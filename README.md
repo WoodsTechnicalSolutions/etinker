@@ -18,7 +18,7 @@ about tinkering.
 - aml-s905x-cc [Amlogic Arm Cortex-A53]
 - ek-tm4c123gxl [TI TivaC Arm Cortex-M4]
 - ek-tm4c1294xl [TI TivaC Arm Cortex-M4]
-- imx93-phyboard-nash [PHYTEC phyBOARD-Nash Cortex-A55]
+- imx93-phyboard-nash [PHYTEC phyBOARD-Nash Cortex-A55] (pinned to `linux-phytec-imx` tree)
 - k3-am62x-sk [TI SK-AM62B-P1 Arm Cortex-R5 / Cortex-A53]
 - k3-j721e-sk [TI TDA4VM Arm Cortex-R5 / Cortex-A72]
 - ls1043ardb [NXP Layerscape Arm Cortex-A53]
