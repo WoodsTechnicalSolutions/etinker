@@ -101,7 +101,7 @@ for n in `ls ${ET_DIR}/boards`; do
 	# boards with a supported kernel build
 	case $n in
 	am335x-pocketbeagle | aml-s905x-cc | ls1043ardb | pynq-z2 | \
-	sama5d3-xpld | k3-am62x-sk | k3-j721e-sk | visionfive2)
+	sama5d3-xpld | k3-am62x-sk | k3-j721e-sk | visionfive2 | imx93-phyboard-nash)
 		if [ "pynq-z2" == "$n" ]; then
 			# Xilinx board requires a generated FPGA project
 			if ! [ -d ${ET_DIR}/boards/zynq/fpga/sdk ]; then
@@ -111,7 +111,7 @@ for n in `ls ${ET_DIR}/boards`; do
 		if is_rt "$@"; then
 			# realtime builds
 			case $n in
-			am335x-pocketbeagle | aml-s905x-cc | ls1043ardb | k3-am62x-sk | k3-j721e-sk)
+			am335x-pocketbeagle | aml-s905x-cc | ls1043ardb | k3-am62x-sk | k3-j721e-sk | imx93-phyboard-nash)
 				export ET_KERNEL_VARIANT="-rt"
 				if ! do_make $n "$@"; then
 					printf "etinker $0 failed!\n"
@@ -124,6 +124,9 @@ for n in `ls ${ET_DIR}/boards`; do
 			esac
 		else
 			# stock builds
+			if [ "imx93-phyboard-nash" == "$n" ]; then
+				export ET_KERNEL_VARIANT=""
+			fi
 			if ! do_make $n "$@"; then
 				printf "etinker $0 failed!\n"
 				exit 1
@@ -136,6 +139,14 @@ for n in `ls ${ET_DIR}/boards`; do
 					exit 1
 				fi
 				unset ET_KERNEL_VARIANT
+			fi
+			if [ "imx93-phyboard-nash" == "$n" ]; then
+				# build the PHYTEC variant
+				unset ET_KERNEL_VARIANT
+				if ! do_make $n "$@"; then
+					printf "etinker $0 failed!\n"
+					exit 1
+				fi
 			fi
 		fi
 		;;
