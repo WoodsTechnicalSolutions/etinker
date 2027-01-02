@@ -1,7 +1,7 @@
 #
 # phyBOARD®-Nash i.MX93, ARM Cortex-A55, board configuration file for 'etinker'
 #
-# Copyright (C) 2026, Derald D. Woods <woods.technical@gmail.com>
+# Copyright (C) 2026-2027, Derald D. Woods <woods.technical@gmail.com>
 #
 # [references]
 # ------------------------------------------------------------------------------
